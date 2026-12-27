@@ -1,13 +1,56 @@
 import 'package:material_ui/material_ui.dart';
 
 void main() {
-  runApp(myApp());
+  runApp(MyApp());
 }
 
-Widget myApp(){
-  return MaterialApp(
-    home : myScreen(),
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: MyHomeScreen(),
+    );
+  }
+}
+
+class MyHomeScreen extends StatelessWidget {
+  const MyHomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+    appBar: AppBar(
+      backgroundColor: Colors.blueGrey,
+      toolbarHeight: 100,
+      title: Text('MY FIRST APP'),
+      centerTitle: true,
+      leading: Icon(Icons.arrow_back_ios),
+      actions: [
+        Icon(Icons.notification_add),
+        Icon(Icons.add_card_outlined)
+      ],
+    ),
+    
+    floatingActionButton: FloatingActionButton.large(onPressed: (){}),
+    
+    body: Center(
+      child: Text('hello SALWA'),
+    ),
+    
+    bottomNavigationBar: SizedBox(
+      height: 150,
+      child: BottomNavigationBar(items: [
+        BottomNavigationBarItem(icon: Icon(Icons.home), label: 'HOME'),
+        BottomNavigationBarItem(icon: Icon(Icons.person_2_outlined), label: 'HOME'),
+        BottomNavigationBarItem(icon: Icon(Icons.access_alarm), label: 'ALARM'),
+      ]),
+    )
   );
+  }
+
 }
 
 Widget myScreen(){
@@ -17,12 +60,22 @@ Widget myScreen(){
   return Scaffold(
     appBar: AppBar(
       backgroundColor: Colors.blueGrey,
-      toolbarHeight: 25
+      toolbarHeight: 100,
+      title: Text('MY FIRST APP'),
+      centerTitle: true,
+      leading: Icon(Icons.arrow_back_ios),
+      actions: [
+        Icon(Icons.notification_add),
+        Icon(Icons.add_card_outlined)
+      ],
     ),
+    
     floatingActionButton: FloatingActionButton.large(onPressed: (){}),
+    
     body: Center(
-      child: Text('SALWA'),
+      child: Text('hello SALWA'),
     ),
+    
     bottomNavigationBar: SizedBox(
       height: 150,
       child: BottomNavigationBar(items: [
